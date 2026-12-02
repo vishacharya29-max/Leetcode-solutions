@@ -1,0 +1,33 @@
+class Solution:
+    def fullJustify(self, words, maxWidth):
+        result = []
+        line = []
+        line_length = 0  # Total character count of words in the current line
+        
+        for word in words:
+            # Check if adding `word` plus minimum 1 space per gap exceeds maxWidth
+            if line_length + len(line) + len(word) > maxWidth:
+                spaces_to_add = maxWidth - line_length
+                gaps = len(line) - 1
+                
+                if gaps == 0:
+                    # Single word on the line: pad spaces on the right
+                    result.append(line[0] + ' ' * spaces_to_add)
+                else:
+                    base_space, extra_space = divmod(spaces_to_add, gaps)
+                    # Distribute leftover spaces to the leftmost slots first
+                    for i in range(extra_space):
+                        line[i] += ' '
+                    result.append((' ' * base_space).join(line))
+                    
+                line = []
+                line_length = 0
+                
+            line.append(word)
+            line_length += len(word)
+            
+        # Last line: left-justified with single spaces and right-padded to maxWidth
+        last_line = ' '.join(line)
+        result.append(last_line + ' ' * (maxWidth - len(last_line)))
+        
+        return result
