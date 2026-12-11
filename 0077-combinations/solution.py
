@@ -1,0 +1,22 @@
+class Solution:
+    def combine(self, n, k):
+        result = []
+        path = []
+        
+        def backtrack(start):
+            if len(path) == k:
+                result.append(path[:])
+                return
+                
+            # Remaining elements needed to complete a combination of size k
+            needed = k - len(path)
+            # Prune branches where fewer than `needed` numbers remain in [i, n]
+            max_start = n - needed + 1
+            
+            for i in range(start, max_start + 1):
+                path.append(i)
+                backtrack(i + 1)
+                path.pop()
+                
+        backtrack(1)
+        return result
