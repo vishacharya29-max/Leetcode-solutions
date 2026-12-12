@@ -1,0 +1,16 @@
+class Solution:
+    def subsets(self, nums):
+        result = []
+        path = []
+        
+        def backtrack(start):
+            # Every state in the recursion tree represents a valid subset
+            result.append(path[:])
+            
+            for i in range(start, len(nums)):
+                path.append(nums[i])
+                backtrack(i + 1)
+                path.pop()
+                
+        backtrack(0)
+        return result
