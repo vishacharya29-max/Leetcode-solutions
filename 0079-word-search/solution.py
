@@ -1,0 +1,35 @@
+class Solution:
+    def exist(self, board, word):
+        m, n = len(board), len(board[0])
+        
+        def dfs(r, c, idx):
+            # All characters of word matched
+            if idx == len(word):
+                return True
+                
+            # Out of bounds, already visited ('#'), or character mismatch
+            if r < 0 or r >= m or c < 0 or c >= n or board[r][c] != word[idx]:
+                return False
+                
+            # Mark cell as visited in place
+            temp = board[r][c]
+            board[r][c] = '#'
+            
+            # Explore horizontally and vertically adjacent neighbors
+            found = (
+                dfs(r + 1, c, idx + 1) or
+                dfs(r - 1, c, idx + 1) or
+                dfs(r, c + 1, idx + 1) or
+                dfs(r, c - 1, idx + 1)
+            )
+            
+            # Restore original character on backtrack
+            board[r][c] = temp
+            return found
+            
+        for r in range(m):
+            for c in range(n):
+                if board[r][c] == word[0] and dfs(r, c, 0):
+                    return True
+                    
+        return False
