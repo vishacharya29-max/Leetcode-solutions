@@ -1,0 +1,25 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+
+class Solution:
+    def deleteDuplicates(self, head):
+        dummy = ListNode(0, head)
+        prev = dummy
+        curr = head
+        
+        while curr:
+            # Check if curr starts a sequence of duplicate values
+            if curr.next and curr.val == curr.next.val:
+                dup_val = curr.val
+                while curr and curr.val == dup_val:
+                    curr = curr.next
+                # Link prev directly to the first node after the duplicate block
+                prev.next = curr
+            else:
+                prev = curr
+                curr = curr.next
+                
+        return dummy.next
