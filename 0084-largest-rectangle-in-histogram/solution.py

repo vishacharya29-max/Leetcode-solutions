@@ -1,0 +1,19 @@
+class Solution:
+    def largestRectangleArea(self, heights):
+        n = len(heights)
+        stack = []  # Stores indices of bars in non-decreasing height order
+        max_area = 0
+        
+        # Iterate through n inclusive to add a virtual 0-height sentinel at the end
+        for i in range(n + 1):
+            curr_h = 0 if i == n else heights[i]
+            
+            while stack and curr_h < heights[stack[-1]]:
+                h = heights[stack.pop()]
+                # If stack is empty, the popped bar spans from index 0 to i - 1
+                width = i if not stack else i - stack[-1] - 1
+                max_area = max(max_area, h * width)
+                
+            stack.append(i)
+            
+        return max_area
