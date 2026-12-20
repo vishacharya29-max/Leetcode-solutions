@@ -1,0 +1,30 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+
+class Solution:
+    def partition(self, head, x):
+        before_dummy = ListNode(0)
+        after_dummy = ListNode(0)
+
+        before = before_dummy
+        after = after_dummy
+        curr = head
+
+        while curr:
+            if curr.val < x:
+                before.next = curr
+                before = before.next
+            else:
+                after.next = curr
+                after = after.next
+            curr = curr.next
+
+        # Terminate the second partition to prevent cycles
+        after.next = None
+        # Stitch the "< x" partition directly to the ">= x" partition
+        before.next = after_dummy.next
+
+        return before_dummy.next
