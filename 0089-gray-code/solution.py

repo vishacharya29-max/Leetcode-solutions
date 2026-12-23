@@ -1,0 +1,4 @@
+class Solution:
+    def grayCode(self, n):
+        # Compute each of the 2^n Gray code values directly via i ^ (i >> 1)
+        return [i ^ (i >> 1) for i in range(1 << n)]
