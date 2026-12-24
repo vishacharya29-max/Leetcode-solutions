@@ -1,0 +1,21 @@
+class Solution:
+    def subsetsWithDup(self, nums):
+        nums.sort()
+        result = []
+        path = []
+
+        def backtrack(start):
+            # Every state in the recursion tree represents a valid subset
+            result.append(path[:])
+
+            for i in range(start, len(nums)):
+                # Skip duplicate values at the same recursion level to avoid duplicate subsets
+                if i > start and nums[i] == nums[i - 1]:
+                    continue
+
+                path.append(nums[i])
+                backtrack(i + 1)
+                path.pop()
+
+        backtrack(0)
+        return result
