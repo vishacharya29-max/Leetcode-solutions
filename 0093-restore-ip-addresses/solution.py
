@@ -1,0 +1,42 @@
+class Solution:
+    def restoreIpAddresses(self, s):
+        n = len(s)
+        # 4 segments of 1 to 3 digits each can only cover lengths 4 through 12
+        if n < 4 or n > 12:
+            return []
+
+        result = []
+        path = []
+
+        def backtrack(start):
+            if len(path) == 4:
+                if start == n:
+                    result.append(".".join(path))
+                return
+
+            remaining_chars = n - start
+            remaining_parts = 4 - len(path)
+            # Prune if remaining digits cannot fit in remaining segments
+            if remaining_chars < remaining_parts or remaining_chars > remaining_parts * 3:
+                return
+
+            for length in range(1, 4):
+                if start + length > n:
+                    break
+
+                segment = s[start : start + length]
+
+                # Reject leading zeros for multi-digit segments (e.g., "00", "01")
+                if length > 1 and segment[0] == '0':
+                    break
+
+                # Reject 3-digit values exceeding 255
+                if length == 3 and int(segment) > 255:
+                    break
+
+                path.append(segment)
+                backtrack(start + length)
+                path.pop()
+
+        backtrack(0)
+        return result
