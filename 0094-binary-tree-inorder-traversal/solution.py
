@@ -1,0 +1,27 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def inorderTraversal(self, root):
+        result = []
+        stack = []
+        curr = root
+
+        while curr or stack:
+            # Traverse as far left as possible, saving ancestors on the stack
+            while curr:
+                stack.append(curr)
+                curr = curr.left
+
+            # Visit the node at the top of the stack (left subtree finished)
+            curr = stack.pop()
+            result.append(curr.val)
+
+            # Explore the right subtree next
+            curr = curr.right
+
+        return result
