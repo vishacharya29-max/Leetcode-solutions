@@ -1,0 +1,44 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def recoverTree(self, root):
+        first = second = prev = None
+        curr = root
+
+        while curr:
+            if not curr.left:
+                # Visit curr and check for an inorder inversion
+                if prev and prev.val > curr.val:
+                    if not first:
+                        first = prev
+                    second = curr
+                prev = curr
+                curr = curr.right
+            else:
+                # Find the inorder predecessor in the left subtree
+                pred = curr.left
+                while pred.right and pred.right is not curr:
+                    pred = pred.right
+
+                if not pred.right:
+                    # Create a temporary thread back to curr and move left
+                    pred.right = curr
+                    curr = curr.left
+                else:
+                    # Remove the temporary thread to restore structure, then visit curr
+                    pred.right = None
+                    if prev and prev.val > curr.val:
+                        if not first:
+                            first = prev
+                        second = curr
+                    prev = curr
+                    curr = curr.right
+
+        # Swap only the values of the two misplaced nodes
+        if first and second:
+            first.val, second.val = second.val, first.val
